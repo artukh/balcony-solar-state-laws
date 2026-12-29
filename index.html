@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can I Use Balcony Solar in My State? (2027)</title>
+<meta name="description" content="Pick your state to see whether balcony (plug-in) solar is legal there in 2027: status, effective date, wattage cap and utility notification rules, with a link to the full state guide.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Can I Use Balcony Solar in My State? (2027)">
+<meta property="og:description" content="Check the status of balcony and plug-in solar laws in all 50 states and DC: effective dates, wattage caps and utility notification rules.">
+<meta property="og:image" content="https://isbalconysolarlegal.com/og/legal.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "US Balcony and Plug-In Solar Laws by State (2027)",
+  "description": "Status of balcony (plug-in) solar laws for all 50 US states and the District of Columbia, including effective dates, wattage caps and utility notification rules, with a source link to each state page.",
+  "creator": {
+    "@type": "Person",
+    "name": "Alexandr Artukh",
+    "url": "https://isbalconysolarlegal.com"
+  },
+  "url": "https://isbalconysolarlegal.com/is-balcony-solar-legal/",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "dateModified": "2026-12-29",
+  "spatialCoverage": "United States",
+  "keywords": ["balcony solar", "plug-in solar", "state laws", "United States"],
+  "distribution": [
+    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "data/states.json"},
+    {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "data/states.csv"}
+  ]
+}
+</script>
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#1d2420;--muted:#5b6660;--line:#e1e5df;--brand:#1f6b45;--brand-dark:#164f33;
+--ok-bg:#e3f3e9;--ok:#17663a;--soon-bg:#fff3d6;--soon:#8a5a00;--none-bg:#eceeec;--none:#4d5651}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-wrap:break-word}
+a{color:var(--brand)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header.top{background:var(--brand-dark);color:#fff;padding:28px 0 32px}
+header.top a{color:#d9f2e4}
+.eyebrow{margin:0 0 6px;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+h1{margin:0 0 10px;font-size:clamp(1.6rem,4.5vw,2.4rem);line-height:1.2}
+.lead{margin:0;max-width:680px;opacity:.95}
+main{padding:24px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 22px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+h2{font-size:1.3rem;margin:0 0 12px}
+label{display:block;font-weight:600;margin-bottom:6px}
+select,input[type=search]{width:100%;max-width:420px;font:inherit;padding:10px 12px;border:1px solid #c9d0c9;border-radius:10px;background:#fff;color:var(--ink)}
+select:focus,input:focus,button:focus-visible,a:focus-visible{outline:3px solid #9fd3b6;outline-offset:1px}
+#result{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
+#result[hidden]{display:none}
+.result-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.result-head h3{margin:0;font-size:1.35rem}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.85rem;font-weight:600;white-space:nowrap}
+.badge[data-status=in_effect]{background:var(--ok-bg);color:var(--ok)}
+.badge[data-status=scheduled],.badge[data-status=awaiting_signature]{background:var(--soon-bg);color:var(--soon)}
+.badge[data-status=no_exemption]{background:var(--none-bg);color:var(--none)}
+dl.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 14px}
+dl.facts div{background:var(--bg);border-radius:10px;padding:10px 12px;min-width:0}
+dl.facts dt{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+dl.facts dd{margin:2px 0 0;font-weight:600}
+.summary{margin:0 0 16px}
+.btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:10px}
+.btn:hover{background:var(--brand-dark)}
+.state-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.state-list button{font:inherit;font-size:.9rem;border:1px solid #cfd6cf;background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.state-list button::before{content:"";width:9px;height:9px;border-radius:50%;background:#a7b0aa}
+.state-list button[data-status=in_effect]::before{background:#2e9d5b}
+.state-list button[data-status=scheduled]::before{background:#e0a526}
+.state-list button[aria-pressed=true]{border-color:var(--brand);box-shadow:0 0 0 2px #bfe3cf}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.88rem;color:var(--muted);margin:10px 0 0;padding:0;list-style:none}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:12px}
+.tools div{flex:1 1 220px;min-width:0}
+.tools select,.tools input{max-width:none}
+.count{color:var(--muted);font-size:.9rem;margin:0 0 8px}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.93rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;word-break:normal;overflow-wrap:normal;hyphens:manual}
+th{background:#f0f3ef;white-space:nowrap}
+th button{font:inherit;font-weight:700;background:none;border:0;padding:0;cursor:pointer;color:var(--ink)}
+th button::after{content:" \2195";color:#9aa39d;font-weight:400}
+th[aria-sort=ascending] button::after{content:" \2191";color:var(--brand)}
+th[aria-sort=descending] button::after{content:" \2193";color:var(--brand)}
+td.num{white-space:nowrap}
+td.name{white-space:nowrap;font-weight:600}
+td.date{min-width:120px}
+td.note{min-width:200px}
+tbody tr:last-child td{border-bottom:0}
+.downloads{margin:12px 0 0;font-size:.95rem}
+.method p{margin:0 0 10px}
+.links{display:flex;flex-wrap:wrap;gap:10px 20px;margin:6px 0 0;padding:0;list-style:none}
+footer{border-top:1px solid var(--line);margin-top:16px;padding:18px 0 28px;color:var(--muted);font-size:.92rem}
+.noscript{background:#fff3d6;border:1px solid #f0d79a;border-radius:10px;padding:10px 12px}
+@media (max-width:480px){.card{padding:16px}.btn{display:block;text-align:center}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Balcony and plug-in solar laws by state</p>
+    <h1>Can I Use Balcony Solar in My State? (2027)</h1>
+    <p class="lead">Choose your state to see whether a plug-in solar law is in effect, signed but not yet in force, or not on the books, plus the wattage cap and utility notification rules where the law sets them.</p>
+  </div>
+</header>
+<main class="wrap">
+  <noscript><p class="noscript">This checker needs JavaScript. You can still open the <a href="data/states.csv">CSV dataset</a> or the <a href="https://isbalconysolarlegal.com/is-balcony-solar-legal/">state-by-state table on isbalconysolarlegal.com</a>.</p></noscript>
+
+  <section class="card" aria-labelledby="pick-h">
+    <h2 id="pick-h">Check your state</h2>
+    <label for="state-select">State or District of Columbia</label>
+    <select id="state-select">
+      <option value="">Select a state</option>
+    </select>
+
+    <div id="result" hidden aria-live="polite">
+      <div class="result-head">
+        <h3 id="r-name"></h3>
+        <span class="badge" id="r-badge"></span>
+      </div>
+      <dl class="facts">
+        <div><dt>Law</dt><dd id="r-law"></dd></div>
+        <div><dt>Effective date</dt><dd id="r-eff"></dd></div>
+        <div><dt>Wattage cap</dt><dd id="r-cap"></dd></div>
+        <div><dt>Utility notification</dt><dd id="r-notif"></dd></div>
+      </dl>
+      <p class="summary" id="r-summary"></p>
+      <a class="btn" id="r-link" href="https://isbalconysolarlegal.com/states/">Full rules for your state &rarr;</a>
+    </div>
+
+    <ul class="legend" aria-label="Status colors">
+      <li><i style="background:#2e9d5b"></i>In effect</li>
+      <li><i style="background:#e0a526"></i>Signed, not in effect yet</li>
+      <li><i style="background:#a7b0aa"></i>No exemption yet</li>
+    </ul>
+    <div class="state-list" id="state-list" aria-label="All states"></div>
+  </section>
+
+  <section class="card" aria-labelledby="table-h">
+    <h2 id="table-h">All 50 states and DC</h2>
+    <div class="tools">
+      <div>
+        <label for="filter-text">Search</label>
+        <input type="search" id="filter-text" placeholder="State, law or keyword">
+      </div>
+      <div>
+        <label for="filter-status">Status</label>
+        <select id="filter-status">
+          <option value="">All statuses</option>
+          <option value="in_effect">In effect</option>
+          <option value="scheduled">Signed, not in effect yet</option>
+          <option value="no_exemption">No exemption yet</option>
+        </select>
+      </div>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="State law table, scroll sideways on small screens">
+      <table id="states-table">
+        <thead>
+          <tr>
+            <th scope="col" aria-sort="ascending"><button type="button" data-key="name">State</button></th>
+            <th scope="col"><button type="button" data-key="status">Status</button></th>
+            <th scope="col"><button type="button" data-key="effective">Effective date</button></th>
+            <th scope="col"><button type="button" data-key="cap">Wattage cap</button></th>
+            <th scope="col">Utility notification</th>
+            <th scope="col">Details</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p class="downloads">Download the data: <a href="data/states.json">states.json</a> &middot; <a href="data/states.csv">states.csv</a> (CC BY 4.0, credit isbalconysolarlegal.com)</p>
+  </section>
+
+  <section class="card method" aria-labelledby="method-h">
+    <h2 id="method-h">How this data is put together</h2>
+    <p>Every row comes from the state tracker and the state pages on <a href="https://isbalconysolarlegal.com/">isbalconysolarlegal.com</a>, which cite the statute or bill record for each state. The status labels are the same ones the site uses: "In effect", "Signed, not in effect yet" and "No exemption yet". A field is left blank when the state page does not state it, so a blank notification cell does not mean notification is unnecessary. New York is listed as "No exemption yet" because the governor vetoed the SUNNY Act on December 19, 2026. Laws change, so check the linked state page and confirm with your utility before you plug anything in.</p>
+    <ul class="links">
+      <li><a href="https://isbalconysolarlegal.com/is-balcony-solar-legal/">Is balcony solar legal? Full state-by-state guide</a></li>
+      <li><a href="https://isbalconysolarlegal.com/best-balcony-solar-kits/">Best balcony solar kits</a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="wrap">Data: <a href="https://isbalconysolarlegal.com/">isbalconysolarlegal.com</a> &middot; General information, not legal or electrical advice.</div>
+</footer>
+
+<script>
+(function () {
+  var states = [];
+  var sortKey = 'name';
+  var sortDir = 1;
+  var statusOrder = { in_effect: 0, scheduled: 1, awaiting_signature: 2, no_exemption: 3 };
+  var MONTHS = { january:1, february:2, march:3, april:4, may:5, june:6, july:7, august:8, september:9, october:10, november:11, december:12 };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var select = $('state-select');
+
+  function fmtCap(w) { return w == null ? 'Not stated' : w.toLocaleString('en-US') + ' W'; }
+  function orNot(v) { return v == null || v === '' ? 'Not stated' : v; }
+
+  function dateValue(s) {
+    if (!s) return null;
+    var m = /([A-Za-z]+)\s+(\d{1,2}),\s+(\d{4})/.exec(s);
+    if (!m || !MONTHS[m[1].toLowerCase()]) return null;
+    return Number(m[3]) * 10000 + MONTHS[m[1].toLowerCase()] * 100 + Number(m[2]);
+  }
+
+  function showState(slug, updateHash) {
+    var s = states.find(function (x) { return x.slug === slug; });
+    var box = $('result');
+    Array.prototype.forEach.call(document.querySelectorAll('#state-list button'), function (b) {
+      b.setAttribute('aria-pressed', b.dataset.slug === slug ? 'true' : 'false');
+    });
+    if (!s) { box.hidden = true; select.value = ''; return; }
+    select.value = slug;
+    $('r-name').textContent = s.name;
+    var badge = $('r-badge');
+    badge.textContent = s.status;
+    badge.dataset.status = s.status_code;
+    $('r-law').textContent = s.law || (s.status_code === 'no_exemption' ? 'No plug-in solar law' : 'Not stated');
+    $('r-eff').textContent = s.effective_date || (s.code === 'NY' ? 'Not law (vetoed)' : 'Not stated');
+    $('r-cap').textContent = fmtCap(s.wattage_cap_w);
+    $('r-notif').textContent = orNot(s.utility_notification);
+    $('r-summary').textContent = s.summary;
+    var link = $('r-link');
+    link.href = s.source_url;
+    link.textContent = 'Full rules for ' + s.name + ' \u2192';
+    box.hidden = false;
+    if (updateHash && history.replaceState) history.replaceState(null, '', '#' + slug);
+  }
+
+  function compare(a, b) {
+    var r = 0;
+    if (sortKey === 'name') r = a.name.localeCompare(b.name);
+    else if (sortKey === 'status') r = (statusOrder[a.status_code] - statusOrder[b.status_code]) || a.name.localeCompare(b.name);
+    else if (sortKey === 'cap') {
+      if (a.wattage_cap_w == null && b.wattage_cap_w == null) r = 0;
+      else if (a.wattage_cap_w == null) return 1;
+      else if (b.wattage_cap_w == null) return -1;
+      else r = a.wattage_cap_w - b.wattage_cap_w;
+    } else if (sortKey === 'effective') {
+      var da = dateValue(a.effective_date), db = dateValue(b.effective_date);
+      if (da == null && db == null) r = 0;
+      else if (da == null) return 1;
+      else if (db == null) return -1;
+      else r = da - db;
+    }
+    if (r === 0) r = a.name.localeCompare(b.name);
+    return r * sortDir;
+  }
+
+  function renderTable() {
+    var q = $('filter-text').value.trim().toLowerCase();
+    var st = $('filter-status').value;
+    var rows = states.filter(function (s) {
+      if (st && s.status_code !== st) return false;
+      if (!q) return true;
+      return [s.name, s.code, s.law, s.status, s.summary, s.utility_notification].some(function (v) {
+        return v && String(v).toLowerCase().indexOf(q) !== -1;
+      });
+    }).sort(compare);
+    var tb = $('tbody');
+    tb.textContent = '';
+    rows.forEach(function (s) {
+      var tr = document.createElement('tr');
+      var tdName = document.createElement('td'); tdName.className = 'name'; tdName.textContent = s.name;
+      var tdSt = document.createElement('td');
+      var b = document.createElement('span'); b.className = 'badge'; b.dataset.status = s.status_code; b.textContent = s.status; tdSt.appendChild(b);
+      var tdEff = document.createElement('td'); tdEff.className = 'date'; tdEff.textContent = s.effective_date || (s.code === 'NY' ? 'Not law (vetoed)' : '\u2013');
+      var tdCap = document.createElement('td'); tdCap.className = 'num'; tdCap.textContent = s.wattage_cap_w == null ? '\u2013' : s.wattage_cap_w.toLocaleString('en-US') + ' W';
+      var tdN = document.createElement('td'); tdN.className = 'note'; tdN.textContent = s.utility_notification || '\u2013';
+      var tdL = document.createElement('td'); tdL.className = 'num';
+      var a = document.createElement('a'); a.href = s.source_url; a.textContent = s.name + ' rules'; tdL.appendChild(a);
+      [tdName, tdSt, tdEff, tdCap, tdN, tdL].forEach(function (td) { tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+    $('count').textContent = rows.length + ' of ' + states.length + ' shown';
+    Array.prototype.forEach.call(document.querySelectorAll('#states-table th'), function (th) {
+      var btn = th.querySelector('button');
+      if (!btn) return;
+      if (btn.dataset.key === sortKey) th.setAttribute('aria-sort', sortDir === 1 ? 'ascending' : 'descending');
+      else th.removeAttribute('aria-sort');
+    });
+  }
+
+  function buildControls() {
+    var list = $('state-list');
+    states.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).forEach(function (s) {
+      var o = document.createElement('option'); o.value = s.slug; o.textContent = s.name; select.appendChild(o);
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.textContent = s.name; btn.dataset.slug = s.slug; btn.dataset.status = s.status_code;
+      btn.setAttribute('aria-pressed', 'false');
+      btn.title = s.name + ': ' + s.status;
+      btn.addEventListener('click', function () { showState(s.slug, true); });
+      list.appendChild(btn);
+    });
+    select.addEventListener('change', function () { showState(select.value, true); });
+    $('filter-text').addEventListener('input', renderTable);
+    $('filter-status').addEventListener('change', renderTable);
+    Array.prototype.forEach.call(document.querySelectorAll('#states-table th button'), function (btn) {
+      btn.addEventListener('click', function () {
+        var k = btn.dataset.key;
+        if (sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = 1; }
+        renderTable();
+      });
+    });
+    renderTable();
+    var h = decodeURIComponent(location.hash.replace('#', ''));
+    if (h) showState(h, false);
+  }
+
+  fetch('data/states.json')
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (d) { states = d.states; buildControls(); })
+    .catch(function () {
+      $('count').textContent = 'The state data could not be loaded. Open the page through a web server, or see isbalconysolarlegal.com.';
+    });
+})();
+</script>
+</body>
+</html>
